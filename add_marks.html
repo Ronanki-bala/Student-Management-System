@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Student Marks</h2>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    Roll Number
+    <input type="text" name="roll" required>
+
+    Telugu
+    <input type="number" name="telugu" min="0" max="100" required>
+
+    English
+    <input type="number" name="english" min="0" max="100" required>
+
+    Maths
+    <input type="number" name="maths" min="0" max="100" required>
+
+    Science
+    <input type="number" name="science" min="0" max="100" required>
+
+    <button type="submit">Submit Marks</button>
+</form>
+
+{% endblock %}

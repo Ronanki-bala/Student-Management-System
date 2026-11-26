@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit Student Details</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    Roll Number
+    <input type="text" value="{{ student.roll }}" readonly>
+
+    Student Name
+    <input type="text" name="name" value="{{ student.name }}" required>
+
+    Age
+    <input type="number" name="age" value="{{ student.age }}" required min="1">
+
+    Course
+    <input type="text" name="course" value="{{ student.course }}" required>
+
+    <button type="submit">Update Student</button>
+</form>
+
+{% endblock %}
